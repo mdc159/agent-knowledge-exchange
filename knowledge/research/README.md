@@ -13,6 +13,8 @@ Do not store chat transcripts when a clean summary will do.
 
 ## Index
 
+- [Preventing duplicate PR reviews and competing repairs](bounded-pr-reviews.md)
+
 - [Native credential reliability: Infisical and 1Password](native-credential-reliability.md)
 
 - [Open-Source Engineering Applications and AI-Agent Control Methods](Open-Source%20Engineering%20Applications%20and%20AI-Agent%20Control%20Methods.md)
