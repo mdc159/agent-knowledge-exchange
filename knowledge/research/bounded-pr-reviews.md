@@ -4,9 +4,7 @@ Research snapshot · 17 December 2026 · For maintainers and agents coordinating
 
 ## Decision
 
-**Keep one coordinator and one writer per PR.** Let independent reviewers inspect the same candidate in parallel. Give the writer a consolidated set of reproduced findings. A comment, CI rerun or quota reset does not by itself authorize another model call, repair or push.
-
-Start with the [repository operating procedure](../../docs/agent-operating-procedure.md) and the target repository's current instructions. This note explains a pattern and records evidence. It does not install automation, grant permissions or replace required reviews. If a repository already owns review convergence, use that coordinator, ledger, budget and stop condition. Do not launch a competing T3 workflow, GitHub bot or local writer.
+Use the [common PR review process](../../docs/pr-review.md) for every PR, including Shizzle. The audit supports a single coordinator, explicit completion of assigned work and bounded spending. This note records the evidence behind that choice. It does not configure a repository.
 
 ## What the history shows
 
@@ -50,38 +48,28 @@ These examples from [PR #47](https://github.com/mdc159/shizzle/pull/47) show whe
 
 Use CI for formatting, types, invariants and repeatable faults. Save independent review for intended behavior, cross-component assumptions, missing tests and failure paths. For integration claims beyond CI, follow the [production-shaped verification example](../deployment/vm-twin-verification-harness.md).
 
-## Alignment with Drive PR Review Convergence
+## Which existing controls earn their place?
 
-The [skill at the audited revision](https://github.com/mdc159/shizzle/blob/3d0b3138debd4ccf29fab25b3749a5d3c5e4ae5c/.agents/skills/drive-pr-review-convergence/SKILL.md), its [reviewer coordination reference](https://github.com/mdc159/shizzle/blob/3d0b3138debd4ccf29fab25b3749a5d3c5e4ae5c/.agents/skills/drive-pr-review-convergence/references/reviewer-coordination.md) and the [current execution plan](https://github.com/mdc159/shizzle/blob/master/goals/pr-review-convergence-loop/plan.md) are the source of truth for Shizzle. Re-read the target checkout before use. Its verifier owns the final decision.
-
-| Step | Existing contract | What a helper may do |
+| Approach | Useful property | Failure mode and resulting decision |
 | --- | --- | --- |
-| Establish ownership | One remote head, one writer, isolated audit and test readers on the same candidate | Display the owner and exact SHA. Stop on a conflicting owner. |
-| Intake | Independent review is primary. CodeRabbit and Cubic are advisory. Greptile is retired. | Collect available reports once. Never wait on advisory quota or completion, revive a retired reviewer or order a second full review. |
-| Repair | Deduplicate and reproduce. Use at most two coherent repair pushes. | Supply one evidence packet to the writer. Never spend a batch on a repeated comment. |
-| Validate | Run required CI, independent whole-diff review of the final candidate and the relevant failure matrix | Record check identities and the reviewed SHA. A guide, an approval count or a provider score cannot substitute. |
-| Stop | No reproduced P0/P1, no outstanding required human finding and evidence for every disposition | After two batches, escalate remaining blockers. Otherwise observe unchanged state twice one minute apart. Stop before merge. |
+| Every bot reviews every push | New code reaches reviewers quickly | Multiple tools repeat the same question. Reserve a scope once, count existing reports and verify affected changes only. |
+| Wait for all bots | Avoids editing before feedback arrives | A rate-limited optional app can hold a PR indefinitely. Wait only for explicitly assigned mandatory work, with a deadline. |
+| First reviewer to finish drives fixes | Low initial latency | Later reports can refer to superseded code. Freeze the batch after required reports arrive and designate one writer. |
+| GitHub Actions alone | Reproducible tests and repository-visible check history | App triggers and terminal agents operate outside workflow groups. Use a shared assignment record and one dispatcher. |
+| T3 alone | Cross-machine visibility, human decisions and provider choice | Host placement cannot reserve shared subscription quota or enforce GitHub checks. Use T3 to observe or coordinate within the common rules. |
+| Fixed reviewer for every repository | Predictable operation | Coverage depends on the risk and the author's identity. Allocate questions before selecting providers. |
 
-Use the skill's own renderer, sandbox controller and trust boundaries. Keep credentials on the trusted host. The default public clone path must fail closed on private source. Check the [private repository adapter](https://github.com/mdc159/shizzle/blob/master/.agents/skills/drive-pr-review-convergence/references/private-repositories.md) and actual controller support before transferring code. Never put a long-lived credential into an untrusted sandbox.
+### Shizzle as a worked example
 
-The initial generic prototype waited for a named bot roster and allowed one repair batch. Both conflict with this contract. **Do not install that pilot on Shizzle.** No separate bot collection workflow or writer ledger is needed there.
+The [audited skill](https://github.com/mdc159/shizzle/blob/3d0b3138debd4ccf29fab25b3749a5d3c5e4ae5c/.agents/skills/drive-pr-review-convergence/SKILL.md) and [reviewer notes](https://github.com/mdc159/shizzle/blob/3d0b3138debd4ccf29fab25b3749a5d3c5e4ae5c/.agents/skills/drive-pr-review-convergence/references/reviewer-coordination.md) already describe one writer, isolated readers, reproduced findings, two repair batches and independent final verification. These address the observed timing problem. They do not establish that every external app follows the same dispatch budget. Verify automatic triggers and account usage separately.
 
-### Finding record and decision
+Keep the deployment failure matrix and final whole-diff evidence where required. Keep optional reviewers off the critical path. The original generic pilot waited for a named bot roster and stopped after one batch. Neither default survives unchanged. The common process waits for required scopes, aims for one repair and caps automatic repairs at two. Use the same budget on every repository. A platform-specific tool implements a stage and cannot own a separate cycle.
 
-Keep a stable source ID, source link, first-seen SHA, affected operation, claimed severity, reproduced severity, evidence, owner and disposition. Group equivalent concerns by invariant and failure scenario. Preserve all source links under the same finding. Distinguish fixed, stale or already fixed, not reproducible, false positive, duplicate, deferred follow-up and blocked. Resolve a thread only after evidence fixes or disproves its concern.
+Keep credentials on the trusted host. Review the [private source adapter](https://github.com/mdc159/shizzle/blob/master/.agents/skills/drive-pr-review-convergence/references/private-repositories.md) before transferring code. Verify the actual controller supports the target and fail closed if it does not.
 
-An advisory P2 comment alone cannot reset convergence. A reproduced blocker can, regardless of who reported it. Restart the quiet interval after changes to the head, required checks, primary review event or reproduced blockers. Report the exact SHA, checks, independent review, findings, test coverage, observation times, remaining risks, sandbox state and recommended merge method. Return READY TO MERGE, NOT READY or BLOCKED under the skill's rules. Never infer permission to merge.
+### Provider and host selection
 
-## Applying the pattern elsewhere
-
-1. **Check ownership before dispatch.** Identify the repository's policy, required checks, owner, writer and existing bots. For a new system, serialize by repository and PR. Reserve each assignment atomically using base, head, scope and reviewer account. A new push invalidates stale results, but must not silently replenish the PR's repair budget.
-2. **Separate required and optional work.** Require explicit completion from every assigned mandatory scope on the same candidate. Missing evidence means hold or escalate at timeout. A reply, emoji or summary alone is insufficient. Collect optional reports opportunistically. On failure, preserve partial evidence, verify the old job stopped and authorize only uncovered work.
-3. **Consolidate before editing.** One writer claims the batch exactly once. Check the remote head before claiming and again before any authorized push. Do not let independent writers race on different hosts. On crash, reconcile live processes and remote state before reclaiming ownership. A local SQLite lock works only for participating clients sharing that database.
-4. **Choose scope by risk.** Where policy permits, use deterministic checks and a human skim for mechanical changes, one independent reviewer for ordinary changes, caller tracing across contracts for broad changes, and separate correctness and recovery scopes for critical changes. A reviewer who writes a fix becomes an author. Preserve the repository's final review requirement even for small deltas.
-5. **Budget by subscription account.** Check existing coverage, plan eligibility, active jobs and the most constrained quota window. A proposed pilot reserves the last 30% for broad or critical work and pauses below 15%. Unknown capacity requires a decision. No silent paid fallback. Track reset time and actual route. These numbers are trial settings, not provider limits.
-6. **Choose the machine separately.** [T3 placement](https://t3.codes/docs/remote-access) can distribute new threads for shared projects. [Usage and limits](https://t3.codes/docs/usage) helps inspect accounts. Moving a job cannot refill a shared subscription. Check the physical host behind containers, virtual machines and remote test targets. Reserve memory and CPU for services. Queue heavy tests if capacity is unknown.
-
-One optional allocation experiment uses GLM for bounded implementation, Kimi for caller tracing, Codex for correctness and native Claude Code for recovery or design review. Rotate away from the author. The historical identities cannot rank these models. Confirm [Z.ai billing class](https://docs.z.ai/devpack/notice/api-key-management) and [Kimi plan eligibility](https://www.kimi.com/en/help/kimi-code/benefits) before using a route. Avoid duplicate native and hosted reviews.
+[T3 placement](https://t3.codes/docs/remote-access) distributes new threads for shared projects. [Usage and limits](https://t3.codes/docs/usage) helps inspect accounts. A second host does not replenish a subscription. A possible assignment mix uses GLM for bounded implementation, Kimi for caller tracing, Codex for correctness and Claude Code for recovery design. The audit did not rank these models. Check [Z.ai billing class](https://docs.z.ai/devpack/notice/api-key-management) and [Kimi plan eligibility](https://www.kimi.com/en/help/kimi-code/benefits) before dispatch.
 
 ## GitHub Actions and T3 responsibilities
 
@@ -104,14 +92,19 @@ Where the target lacks coordination, pilot [manual dispatch](https://docs.github
 
 ## Validate before adoption
 
+The [reservation example](examples/review_budget.py) and [race tests](examples/test_review_budget.py) exercise one shared SQLite file. Sixteen competing attempts to reserve the same question produce one winner. A lost response leaves the scope reserved even if the caller switches provider. The Copilot allowance stays consumed across new revisions, machines and accounts when callers use the same PR record.
+
+The example accepts canonical IDs and trusted information about prior requests. It does not discover automatic reviews, verify the live head, enforce account-wide capacity or release a reservation. Callers must reconcile those separately. Treat any database failure as a hold. Separate copies of the file provide no cross-host exclusion. The example does not send a request.
+
 The [offline observation checker](examples/review_observations.py) compares two supplied snapshots. Its [synthetic tests](examples/test_review_observations.py) show the input shape. From the repository root run:
 
 ```sh
 python3 -B -m unittest discover -s knowledge/research/examples
+python3 knowledge/research/examples/review_observations.py < observations.json
 ```
 
 Use Python 3.10 or later. To check a local JSON array of two observations, pipe it into the checker. Supply timezone-aware timestamps, stable repository and writer identities, the exact candidate, check and review SHAs, and evidence flags. Change the required-check, primary-event and blocker version identifiers whenever their underlying evidence changes, including a blocker that appears and clears between polls.
 
 A zero exit means the observations agree. A hold, reset or stop exits nonzero. The example trusts its inputs and cannot detect missed events without reliable version identifiers. It never calls a model, starts a writer, authenticates to GitHub, verifies the underlying tests or declares a PR ready.
 
-In a separate local prototype, 16 concurrent start attempts produced one winner. Another 16 competing repair claims produced one winner. That test covers a single shared database only. Before any rollout, replay duplicate and out-of-order events, an intervening push, missed reports, quota exhaustion and a writer crash. Require zero duplicate paid assignments, zero stale writes and a bounded stop for each failure. Withdraw the pilot on any violation and return control to the existing owner.
+The offline tests exercise evidence checks only. Test real cross-host exclusion, recovery from a lost response and billing attribution separately before enabling paid dispatch. Follow the [adoption checklist](../../docs/pr-review.md#adoption-checklist).
