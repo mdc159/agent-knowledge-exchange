@@ -1,3 +1,4 @@
+# Research illustration only. No policy or threshold has been adopted.
 """Offline reservation example for cooperating callers using one SQLite file.
 
 This never dispatches work. A successful reservation consumes the allowance

@@ -1,3 +1,4 @@
+# Research illustration only. No policy or threshold has been adopted.
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor

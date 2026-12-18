@@ -1,3 +1,4 @@
+# Research illustration only. No policy or threshold has been adopted.
 """Synthetic observations for the passive review example."""
 
 import unittest

@@ -87,15 +87,11 @@ Every PR must include:
 
 ## Review Rules
 
-Use the [common PR review process](pr-review.md) for every repository.
-Record each repository’s required checks and approvals in the same cycle.
-
 Required before merge:
 
 - relevant validation commands pass
 - PR template is complete
-- account for existing Copilot reviews and pending requests before dispatch
-- request Copilot only for an uncovered scope or a required gate within the PR budget
+- Copilot review is requested when available
 - human review is complete for risky changes
 - Vercel preview is checked for website changes
 

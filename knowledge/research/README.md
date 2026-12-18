@@ -13,7 +13,7 @@ Do not store chat transcripts when a clean summary will do.
 
 ## Index
 
-- [Preventing duplicate PR reviews and competing repairs](bounded-pr-reviews.md)
+- [PR history audit](bounded-pr-reviews.md) and [review options under consideration](pr-review-options.md) — information only, no decisions made
 
 - [Native credential reliability: Infisical and 1Password](native-credential-reliability.md)
 

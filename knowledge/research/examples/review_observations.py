@@ -1,3 +1,4 @@
+# Research illustration only. No policy or threshold has been adopted.
 """Offline example for two observations of one PR. No GitHub or provider calls."""
 
 from datetime import datetime, timedelta
