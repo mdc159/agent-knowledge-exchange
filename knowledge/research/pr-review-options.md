@@ -84,3 +84,29 @@ A comparison could track defects first found by each layer, overlap, defects mis
 ## Possible evaluation, if separately authorized
 
 Historical replay could compare elapsed time, confirmed findings, stale responses, duplicate assignments, actual provider charges and human effort. Useful failure cases include reversed completion order, an intervening push, a missing reviewer, an exhausted account and a crash after dispatch. A local simulation cannot prove cross-machine enforcement or provider billing. No rollout, benchmark, review request or configuration change is authorized by this note.
+
+## Own hardware, hosted CI and disposable sandboxes
+
+Research snapshot, 18 December 2026. These are placement ideas only. No runner registration, private source transfer, spending or change to release permissions is authorized.
+
+### Where Shizzle spent time
+
+- In a [documentation update on December 17](https://github.com/mdc159/shizzle/actions/runs/44675978042), five CI jobs ran, including the player job. Their recorded durations totalled about seven runner-minutes in under four minutes of parallel execution. Production deployment was skipped. This predates the latest selective release change. The sample does not establish that every historical documentation edit rebuilt the API image.
+- [PR #70](https://github.com/mdc159/shizzle/pull/70) separated component selection from general validation. The [CI workflow](https://github.com/mdc159/shizzle/blob/99c3b9d21ff2d836c8f01aa2d38e1c5befbd5924/.github/workflows/ci.yml) still builds the player and runs browser tests. On master, the [planner](https://github.com/mdc159/shizzle/blob/99c3b9d21ff2d836c8f01aa2d38e1c5befbd5924/deploy/vps/plan_release.py) compares against the last successful release. With a known baseline and only recognized documentation changes, the [release workflow](https://github.com/mdc159/shizzle/blob/99c3b9d21ff2d836c8f01aa2d38e1c5befbd5924/.github/workflows/deploy-vps.yml) can skip both the API image and deployment. Pending runtime changes can carry forward. Uncertain scope can require a full build. The [merge run](https://github.com/mdc159/shizzle/actions/runs/50253398876) did build the API image on GitHub. The VPS received the release. A later docs-only run would help verify the new path.
+- [PR #69](https://github.com/mdc159/shizzle/pull/69) reports that an expired approval left a fix pending. Its regression test renders Compose and checks specific public port bindings. This illustrates two independent questions. Is the configuration correct? Did the approved revision actually reach the server? A deployment record showing the running digest and health check could help answer the second. A new review cannot renew a release approval.
+
+[GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) lists standard hosted compute for public repositories as free. Shizzle was public and the sampled jobs used standard Ubuntu runners. Moving those minutes in-house would save no Actions compute charge. Private repositories may consume included usage and incur overages. Larger runners, storage, other providers and review quotas warrant separate accounting. No invoice or account allowance was inspected.
+
+### Possible placement by question
+
+| Question | Candidate environment | Trade-off |
+| --- | --- | --- |
+| Does the change build from scratch and pass shared checks? | Standard hosted CI | Clear shared result, with setup time and possible private usage costs |
+| Does the packaged Linux stack survive an upgrade and rollback? | Disposable VM on owned Linux hardware with matching architecture and services | Reusable image cache and local control, with resource contention and maintenance |
+| Does the native client install, play audio and handle devices? | Owned Windows and Mac machines for their respective OS, browser and driver paths | Real peripherals and OS behavior, limited parallel capacity and possible disruption to a user |
+| Can several independent reproductions run at once? | Short-lived local guests or authorized external sandboxes | Isolation and burst capacity depend on the runtime. Verify networking, container support, quotas, data handling and cleanup |
+| Does real routing work after a restart? | Isolated staging VPS with representative DNS, TLS and firewall rules | Higher network fidelity, recurring cost and risk of drift |
+
+Ownership and isolation are separate choices. An owned machine can host a disposable sandbox. A public PR can contain arbitrary code. [GitHub's security guidance](https://docs.github.com/en/actions/reference/security/secure-use) describes the risks of persistent self-hosted runners. An option is to leave untrusted contributions on hosted runners and restrict local work to vetted candidates inside isolated guests without personal sessions, production access or a route into the private network.
+
+For later discussion, a low-cost investigation could replay changed paths against prior CI outcomes before skipping any checks. It could compare proposed skips with failures, including shared lockfiles, generated docs, workflow edits and unknown paths. A separate capacity record could group VMs by physical host, reserve headroom for interactive work and queue heavy tests when busy. Measuring queue time, energy, operator effort and actual billable usage separately would show where local hardware adds coverage or saves money.
