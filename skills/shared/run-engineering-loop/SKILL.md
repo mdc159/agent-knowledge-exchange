@@ -1,10 +1,10 @@
 ---
-name: practical-engineering-loop
+name: run-engineering-loop
 description: "Use when solving practical problems. Build from evidence."
 version: 1.0.0
 ---
 
-# Practical engineering loop
+# Run the engineering loop
 
 ## When to use
 
@@ -16,8 +16,8 @@ Maintain a compact orientation: the human outcome, what has already been learned
 
 ## Work the loop
 
-1. **Orient:** identify the outcome and treat the human's domain expertise as input.
-2. **Use:** inspect available tools, working artifacts and evidence; put useful partial results in the user's hands with accurate labels.
+1. **Orient:** identify the decision, experience or artifact that would help; treat the human's experience and domain expertise as input.
+2. **Use:** inspect available tools, working artifacts and evidence; combine complementary partial views and put useful partial results in the user's hands with accurate labels.
 3. **Act:** take the smallest useful reversible step within agreed scope. Test straightforward solutions before escalating obstacles.
 4. **Verify:** exercise the actual path and confirm the result, including external persistence where relevant. Distinguish completed, running and proposed work.
 5. **Reorient:** connect the result to the destination, preserve useful lessons and choose the next step.
@@ -32,4 +32,4 @@ Lead with what works and what it enables. Explain uncertainty where it affects d
 
 This is guidance, not an installed runtime feature. Use the runtime's documented automatic-loading mechanism if the workflow should be present by default; verify actual context loading. Adopt changes explicitly for each runtime.
 
-See the [Way of Working](../../../knowledge/way-of-working/README.md) for the philosophy, implementation options and evaluation approach.
+See the [Way of Working](https://github.com/mdc159/agent-knowledge-exchange/blob/main/knowledge/way-of-working/README.md) for the philosophy, implementation options and evaluation approach.

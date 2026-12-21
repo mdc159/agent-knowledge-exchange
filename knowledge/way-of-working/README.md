@@ -6,9 +6,9 @@ The aim is to make the easy path the useful, responsible path: a working philoso
 
 ## Read and use
 
-- [Way of Working](way-of-working.md): the philosophy and outcome-directed loop.
+- [Way of Working](way-of-working.md): the philosophy behind the outcome-directed loop.
 - [Adoption and experiments](adoption.md): the smallest implementation first, optional extensions and evaluation.
-- [Practical engineering skill](../../skills/shared/practical-engineering-loop/SKILL.md): a compact reusable execution aid.
+- [Run the engineering loop](../../skills/shared/run-engineering-loop/SKILL.md): the maintained loop steps as a compact reusable skill.
 
 ## What this project explores
 

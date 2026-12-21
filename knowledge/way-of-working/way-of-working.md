@@ -17,11 +17,7 @@ Sideways experiments and backward steps can improve the route. Their value comes
 
 ## The loop
 
-1. **Understand the outcome.** Identify the decision, experience or artifact that would help. Treat the human's experience and domain knowledge as engineering inputs.
-2. **Use what is available.** Inspect existing tools, artifacts and observations. Extract useful value from partial evidence and combine complementary views.
-3. **Take the next useful step.** Run a small, reversible experiment or implement the clear next action within the agreed scope. Test straightforward solutions before escalating obstacles.
-4. **Check the real result.** Exercise the actual path, inspect outputs and confirm persistence where relevant. State completed, running and proposed work accurately.
-5. **Reorient and compound.** Connect the result to the destination, retain the useful lesson and choose the next action accordingly.
+Orient, use what is available, act, verify, then reorient. The [`run-engineering-loop` skill](../../skills/shared/run-engineering-loop/SKILL.md) is the maintained source for what each step involves; this document explains the judgment behind it.
 
 ## Initiative and collaboration
 

@@ -5,7 +5,7 @@
 ## Smallest useful adoption
 
 1. Place a short compass in the runtime's persistent guidance: know the goal, current evidence and why the next step helps.
-2. Make the practical engineering skill available through the runtime's documented automatic-loading mechanism, or adopt its compact loop directly where appropriate.
+2. Make the [`run-engineering-loop` skill](../../skills/shared/run-engineering-loop/SKILL.md) available through the runtime's documented automatic-loading mechanism, or adopt its compact loop directly where appropriate.
 3. Use domain-specific skills for procedures and project notes for decisions/evidence.
 4. Exercise the real loader or context-assembly path. Verify the guidance is included, rather than treating a saved file as activated behavior.
 5. Evaluate behavior on real tasks and revise the guidance from observed results.
